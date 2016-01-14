@@ -1,22 +1,24 @@
 Regular Expression
 ## 1. Recursion 
-
+    
+    public class Solution {
     public boolean isMatch(String s, String p){
-         if (s.length() == 0) {
-           int i = 1;
-           while (i < p.length() && p.charAt(i) == '*')
-                 i += 2; 
-           return i == p.length + 1;
-         }
-         for (int i = 0; i < s.length(); ++i)
-            for (int j = 0; j < p.length(); ++j) {
-                  char sc = s.charAt(i);
-                  if (p.charAt(j) == '*') {
-                        
-                   } else
-                  
-           }
+     if (s.length() == 0) {
+         int i = 0;
+         while (i < p.length() - 1 && p.charAt(i + 1) == '*')
+            i += 2;
+         return i == p.length();
+     }   
+     if (p.length() == 0)
+        return s.length() == 0;
+     if (p.length() > 1 && p.charAt(1) == '*') {
+         return ((p.charAt(0) == s.charAt(0)|| p.charAt(0) == '.') && isMatch(s.substring(1), p)) || (isMatch(s, p.substring(2)));
+     } else {
+         return isMatch(s.substring(1), p.substring(1)) && (s.charAt(0) == p.charAt(0) || p.charAt(0) == '.');
+      }
     }
+    }
+    
 
 ## 2. DP O(N^2) space & complexity
     
