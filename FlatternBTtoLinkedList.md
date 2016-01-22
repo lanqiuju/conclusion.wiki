@@ -1,6 +1,6 @@
- 1. inorderTravel
+###1. inorderTravel
 
- 2. cut left branch onto the right branch, Caution: need to attention the preserve the original right branch, or it cause infinite loop.
+###2. cut left branch onto the right branch, Caution: need to attention the preserve the original right branch, or it cause infinite loop.
 
     /**
      * Definition for a binary tree node.
